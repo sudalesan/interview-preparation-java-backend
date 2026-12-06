@@ -1,0 +1,16 @@
+# Test profile: the datasource is supplied by Testcontainers (@ServiceConnection).
+spring:
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+app:
+  jwt:
+    secret: test-only-secret-test-only-secret-test-only-secret-0123456789
+    access-expiration: 900
+    refresh-expiration: 3600
+  storage-location: ${java.io.tmpdir}/interview-platform-test-uploads
+  rate-limit:
+    auth-per-minute: 1000
+    api-per-minute: 10000

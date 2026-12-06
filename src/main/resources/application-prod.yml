@@ -1,0 +1,27 @@
+# Production profile: every value must come from the environment. No defaults for secrets.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  forward-headers-strategy: framework
+
+app:
+  cookie:
+    secure: true
+  mail:
+    log-reset-links: false
+
+logging:
+  level:
+    root: INFO
+    com.interviewplatform: INFO
