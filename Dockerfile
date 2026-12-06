@@ -1,5 +1,5 @@
 ﻿# Build stage
-FROM maven:3.9-eclipse-temurin-25 AS build
+FROM maven:3.10-eclipse-temurin-25-noble AS build
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ COPY src ./src
 RUN mvn -B -DskipTests clean package
 
 # Runtime stage
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:25-jre-noble
 
 WORKDIR /app
 
